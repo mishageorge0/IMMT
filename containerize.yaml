@@ -1,6 +1,6 @@
 _schema-version: '1.0'
 repository: misha2012
-tag: v1
+tag: v8
 modules:
   - name: incident-management-srv
     build-parameters:
@@ -9,7 +9,8 @@ modules:
         builder: builder-jammy-base
         path: gen/srv
         env:
-          BP_NODE_RUN_SCRIPTS: "20"
+          BP_NODE_RUN_SCRIPTS: ""
+          BP_NODE_VERSION: "22"
   - name: incident-management-sidecar
     build-parameters:
       buildpack:
@@ -17,7 +18,8 @@ modules:
         builder: builder-jammy-base
         path: gen/mtx/sidecar
         env:
-          BP_NODE_RUN_SCRIPTS: "20"
+          BP_NODE_RUN_SCRIPTS: ""
+          BP_NODE_VERSION: "22"
   - name: incident-management-html5-deployer
     build-parameters:
       buildpack:
@@ -25,4 +27,5 @@ modules:
         builder: builder-jammy-base
         path: app/html5-deployer
         env:
-          BP_NODE_RUN_SCRIPTS: "20"
+          BP_NODE_RUN_SCRIPTS: ""
+          BP_NODE_VERSION: "22"

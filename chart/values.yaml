@@ -5,8 +5,8 @@ global:
   imagePullSecret:
     name: docker-registry
   image:
-    registry: misha2012
-    tag: v1
+    registry: docker.io
+    tag: v8
 srv:
   bindings:
     auth:
@@ -14,7 +14,7 @@ srv:
     service-manager:
       serviceInstanceName: service-manager
   image:
-    repository: incident-management-srv
+    repository: misha2012/incident-management-srv
   resources:
     limits:
       ephemeral-storage: 1G
@@ -39,7 +39,7 @@ sidecar:
     html5-apps-repo-host:
       serviceInstanceName: html5-apps-repo-host
   image:
-    repository: incident-management-sidecar
+    repository: misha2012/incident-management-sidecar
   resources:
     limits:
       ephemeral-storage: 1G
@@ -54,9 +54,7 @@ sidecar:
     readiness:
       path: /health
   env:
-       ASYNC_UPLOAD: "true"
-       destinations: '[{"forwardAuthToken":true,"name":"srv-api","url":"https://incident-management-srv-incidents-namespace.c-881e383.kyma.ondemand.com"}]'
-  #SUBSCRIPTION_URL: https://${tenant_subdomain}-{{ .Release.Name }}-srv-{{ .Release.Namespace }}.{{ .Values.global.domain }}
+    SUBSCRIPTION_URL: https://${tenant_subdomain}-{{ .Release.Name }}-srv-{{ .Release.Namespace }}.{{ .Values.global.domain }}
 xsuaa:
   serviceOfferingName: xsuaa
   servicePlanName: application
@@ -76,7 +74,7 @@ saas-registry:
     appName: incident-management-{{ .Release.Namespace }}
     xsappname: incident-management-{{ .Release.Namespace }}
     displayName: incident-management
-    description: A simple CAP project.
+    description: A simple CAP-- project.
     category: "CAP Application"
     appUrls:
       onSubscriptionAsync: true
@@ -91,7 +89,7 @@ mtx-upgrade:
     service-manager:
       serviceInstanceName: service-manager
   image:
-    repository: incident-management-sidecar
+    repository: misha2012/incident-management-sidecar
   resources:
     limits:
       ephemeral-storage: 1G
@@ -109,16 +107,12 @@ mtx-upgrade:
 html5-apps-repo-host:
   serviceOfferingName: html5-apps-repo
   servicePlanName: app-host
-html5-apps-repo-runtime: 
-  serviceOfferingName: html5-apps-repo
-  servicePlanName: app-runtime
 html5-apps-deployer:
   env:
-    ASYNC_UPLOAD: "true"
-    destinations: '[{"forwardAuthToken":true,"name":"srv-api","url":"https://incident-management-srv-incidents-namespace.c-881e383.kyma.ondemand.com"}]'
-    # SAP_CLOUD_SERVICE: incidentmanagement.servicecw24
+     ASYNC_UPLOAD: "true"
+     destinations: '[{"forwardAuthToken":true,"name":"srv-api","url":"https://incident-management-srv-incidents-namespace.c-881e383.kyma.ondemand.com"}]'
   image:
-    repository: incident-management-html5-deployer
+    repository: misha2012/incident-management-html5-deployer
   bindings:
     xsuaa:
       serviceInstanceName: xsuaa
@@ -131,13 +125,6 @@ html5-apps-deployer:
     requests:
       cpu: 1000m
       memory: 1G
-  #envFrom:
-    #- configMapRef:
-     #   name: "{{ .Release.Name }}-html5-apps-deployer-configmap"
-#backendDestinations:
-  #srv-api:
-   # service: srv
-  #servicePlanName: lite
-  #parameters:
-   # version: 1.0.0
-   # HTML5Runtime_enabled: true
+html5-apps-repo-runtime: 
+  serviceOfferingName: html5-apps-repo
+  servicePlanName: app-runtime
